@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: CryptoCompare Multi-Exchange MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for CryptoCompare's multi-exchange crypto market API (single + multi prices, OHLCV history, exchange directory — no API key on free tier basics). USDC on Base via x402.
+  contact:
+    email: hello@money-tree.xyz
+servers:
+  - url: https://cryptocompare-mcp.mtree.workers.dev
+paths:
+  /v1/price:
+    post:
+      summary: Single crypto price (e.g., BTC→USD) via CryptoCompare /price. $0.005.
+      operationId: single_price
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fsym: { type: string, example: "BTC" }
+                tsyms: { type: string, example: "USD,EUR,JPY" }
+                exchange: { type: string, example: "Coinbase" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/multi_price:
+    post:
+      summary: Multi-symbol prices via CryptoCompare /pricemultifull (price + 24h change + volu
+      operationId: multi_price
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fsyms: { type: string, example: "BTC,ETH,SOL" }
+                tsyms: { type: string, example: "USD" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /v1/ohlcv:
+    post:
+      summary: Historical OHLCV bars (daily/hourly/minute) via CryptoCompare /v2/histo*. $0.02.
+      operationId: ohlcv_history
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fsym: { type: string, example: "BTC" }
+                tsym: { type: string, example: "USD" }
+                bucket: { type: string, example: "hour" }
+                limit: { type: integer, example: 168 }
+                exchange: { type: string, example: "Coinbase" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }

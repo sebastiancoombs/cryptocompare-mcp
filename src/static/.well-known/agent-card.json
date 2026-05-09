@@ -1,0 +1,90 @@
+{
+  "name": "CryptoCompare Multi-Exchange MCP",
+  "description": "Pay-per-call MCP for CryptoCompare's multi-exchange crypto market API (single + multi prices, OHLCV history, exchange directory \u2014 no API key on free tier basics). USDC on Base via x402.",
+  "url": "https://cryptocompare-mcp.mtree.workers.dev",
+  "provider": {
+    "organization": "Money Tree",
+    "url": "https://money-tree.xyz"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://cryptocompare-mcp.mtree.workers.dev/agent-discovery",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "x402"
+    ],
+    "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "single-price",
+      "name": "Single Price ($0.005)",
+      "description": "Single crypto price (e.g., BTC\u2192USD) via CryptoCompare /price. $0.005.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "ohlcv",
+        "cryptocompare",
+        "exchange"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "multi-price",
+      "name": "Multi Price ($0.005)",
+      "description": "Multi-symbol prices via CryptoCompare /pricemultifull (price + 24h change + volume). $0.005.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "ohlcv",
+        "cryptocompare",
+        "exchange"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "ohlcv-history",
+      "name": "Ohlcv History ($0.02)",
+      "description": "Historical OHLCV bars (daily/hourly/minute) via CryptoCompare /v2/histo*. $0.02.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "ohlcv",
+        "cryptocompare",
+        "exchange"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}
